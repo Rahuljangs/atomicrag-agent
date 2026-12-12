@@ -1,0 +1,43 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "atomicrag-agent"
+version = "0.1.0"
+description = "Bounded retrieval and answer orchestration with explicit evidence and an optional AtomicRAG adapter"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE", "NOTICE.md"]
+authors = [{name = "Rahul Jangir"}]
+keywords = ["rag", "retrieval", "agents", "atomicrag", "provenance"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Typing :: Typed",
+]
+dependencies = []
+
+[project.optional-dependencies]
+atomicrag = ["atomicrag>=0.1.0,<0.2"]
+test = ["pytest>=8,<10"]
+
+[project.urls]
+Repository = "https://github.com/Rahuljangs/atomicrag-agent"
+Documentation = "https://github.com/Rahuljangs/atomicrag-agent/tree/main/docs"
+Issues = "https://github.com/Rahuljangs/atomicrag-agent/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/atomicrag_agent"]
+
+[tool.hatch.build.targets.sdist]
+include = ["/src", "/tests", "/examples", "/docs", "/README.md", "/LICENSE", "/NOTICE.md", "/pyproject.toml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
